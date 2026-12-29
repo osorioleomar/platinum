@@ -1,0 +1,18 @@
+{
+  "name": "Platino Book — Videoke Songbook",
+  "short_name": "Platino Book",
+  "description": "Fast mobile-first songbook search for The Platinum Karaoke KS-5 / KS-10 (10,715 songs).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0E0F14",
+  "theme_color": "#0E0F14",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E0F14" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Platino Book — KS-5 / KS-10 Videoke Songbook</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" stroke="none"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Platino Book</h1>
+          <p id="header-subtitle">KS-5 / KS-10 · Loading…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="random-btn" class="icon-btn" title="Pick a random song" aria-label="Pick a random song">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <!-- SEARCH TAB -->
+      <section id="view-search" class="view active" aria-label="Search songbook">
+        <div class="sticky-controls">
+          <!-- Search input -->
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Search title, artist, or code…"
+              aria-label="Search songs by title, artist, or code"
+            />
+            <button id="search-clear" class="clear-btn" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Search scope toggle -->
+          <div class="scope-row" role="tablist" aria-label="Search field">
+            <button class="scope-pill active" data-scope="all">All</button>
+            <button class="scope-pill" data-scope="title">Title</button>
+            <button class="scope-pill" data-scope="artist">Artist</button>
+            <button class="scope-pill" data-scope="code">Code</button>
+            <button id="more-filters-btn" class="filter-trigger">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="7" y1="12" x2="17" y2="12"></line>
+                <line x1="10" y1="18" x2="14" y2="18"></line>
+              </svg>
+              Filters
+              <span id="filter-count-badge" class="mini-badge" hidden>0</span>
+            </button>
+          </div>
+
+          <!-- Difficulty chip rail -->
+          <div class="chip-rail" id="difficulty-rail" aria-label="Filter by singing difficulty">
+            <button class="chip active" data-diff="0">All Levels</button>
+            <button class="chip diff-chip-1" data-diff="1"><span class="dot"></span>Beginner Friendly</button>
+            <button class="chip diff-chip-2" data-diff="2"><span class="dot"></span>Moderate</button>
+            <button class="chip diff-chip-3" data-diff="3"><span class="dot"></span>Challenging</button>
+            <button class="chip diff-chip-4" data-diff="4"><span class="dot"></span>Birit / Pro</button>
+          </div>
+
+          <!-- Occasion chip rail -->
+          <div class="chip-rail" id="occasion-rail" aria-label="Filter by occasion"></div>
+
+          <!-- Result meta + Sort -->
+          <div class="meta-bar">
+            <span id="results-count" class="results-count">Loading catalog…</span>
+            <div class="meta-right">
+              <button id="reset-filters-btn" class="link-btn" hidden>Reset</button>
+              <label class="sort-wrap" aria-label="Sort songs">
+                <select id="sort-select">
+                  <option value="popular">Popular first</option>
+                  <option value="easiest">Easiest first</option>
+                  <option value="hardest">Hardest first</option>
+                  <option value="title">Title A–Z</option>
+                  <option value="artist">Artist A–Z</option>
+                  <option value="newest">Newest vol.</option>
+                  <option value="code">Song code</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active non-default extra filter summary -->
+        <div id="active-filters-summary" class="active-summary" hidden></div>
+
+        <!-- Song List -->
+        <div id="song-list" class="song-list" role="list">
+          <div class="skeleton-list" aria-hidden="true">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-emoji">🎤</div>
+          <h3>No songs match that filter</h3>
+          <p>Try clearing a filter or searching with fewer words.</p>
+          <button id="empty-reset-btn" class="primary-btn">Reset Filters</button>
+        </div>
+
+        <div id="load-more-wrap" class="load-more-wrap" hidden>
+          <button id="load-more-btn" class="secondary-btn">Show more songs</button>
+          <div id="scroll-sentinel" class="sentinel"></div>
+        </div>
+      </section>
+
+      <!-- DISCOVER TAB -->
+      <section id="view-discover" class="view" aria-label="Discover playlists">
+        <div class="section-intro">
+          <h2>Pick by vibe or skill</h2>
+          <p>Tap any card to jump straight into ready-to-sing picks for tonight's session.</p>
+        </div>
+
+        <div class="discover-hero">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Quick Picker</span>
+            <h3>Not sure what to sing?</h3>
+            <p>Spin a beginner-friendly crowd favorite you won't regret queueing.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" id="spin-easy-btn">🎲 Easy Pick</button>
+            <button class="secondary-btn" id="spin-any-btn">Popular Pick</button>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">By Occasion &amp; Mood</h3>
+        <div class="discover-grid" id="discover-occasions"></div>
+
+        <h3 class="sub-heading">By Vocal Level</h3>
+        <div class="discover-grid two-col" id="discover-levels"></div>
+
+        <h3 class="sub-heading">Quick Highlights</h3>
+        <div class="discover-grid two-col" id="discover-highlights"></div>
+      </section>
+
+      <!-- QUEUE / SAVED TAB -->
+      <section id="view-queue" class="view" aria-label="Song queue and favorites">
+        <div class="queue-header">
+          <div class="segmented" role="tablist">
+            <button class="seg-btn active" data-qtab="queue">Queue <span id="qtab-queue-count">0</span></button>
+            <button class="seg-btn" data-qtab="favs">Favorites <span id="qtab-favs-count">0</span></button>
+          </div>
+          <div class="queue-actions">
+            <button id="copy-queue-btn" class="secondary-btn sm" hidden>Copy list</button>
+            <button id="clear-queue-btn" class="ghost-btn sm danger" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div id="queue-list" class="song-list"></div>
+        <div id="queue-empty" class="empty-state">
+          <div class="empty-emoji">📝</div>
+          <h3 id="queue-empty-title">Your queue is empty</h3>
+          <p id="queue-empty-desc">Tap the <strong>+</strong> button on any song to line up your next turn.</p>
+          <button class="primary-btn" id="queue-go-search-btn">Browse Songs</button>
+        </div>
+      </section>
+
+      <!-- GUIDE TAB -->
+      <section id="view-guide" class="view" aria-label="Songbook guide and info">
+        <div class="section-intro">
+          <h2>How This Guide Works</h2>
+          <p>Built from your downloaded Platinum Karaoke KS-Series Vol. 2–36 songlist PDFs.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>Rating Transparency</h3>
+          <p>The official PDFs list song <strong>code, title, artist, volume, and section</strong>. They do not publish play counts or difficulty ratings, so:</p>
+          <ul class="info-list">
+            <li><span class="tag-pill curated">Curated</span> <strong>Hand-picked staples</strong> (<span id="guide-curated-count">208</span> songs) — iconic Pinoy videoke songs with verified difficulty, popularity, and occasion tags.</li>
+            <li><span class="tag-pill estimate">Guide</span> <strong>Smart estimates</strong> — remaining songs use artist vocal profiles, regional/Christmas section tags, title keywords, and volume era to help you browse fast.</li>
+            <li><strong>Your ratings win:</strong> Open any song to override its difficulty level. Changes stay saved on your phone.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Difficulty Levels</h3>
+          <div class="legend-grid">
+            <div class="legend-item">
+              <span class="diff-badge d1">Beginner</span>
+              <span>Relaxed tempo, comfy range, great warm-up &amp; group singalong.</span>
+            </div>
+            <div class="legend-item">
+              <span class="diff-badge d2">Moderate</span>
+              <span>Standard pop/OPM range with a few steady chorus notes.</span>
+            </div>
+            <div class="legend-item">
+              <span class="diff-badge d3">Challenging</span>
+              <span>Big dynamic swings, fast rap/runs, or sustained upper notes.</span>
+            </div>
+            <div class="legend-item">
+              <span class="diff-badge d4">Birit / Pro</span>
+              <span>High belts, power ballads, or vocal gymnastics — warm up first!</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Catalog Coverage</h3>
+          <div class="stats-grid" id="guide-stats"></div>
+          <p class="muted-note">
+            <strong>Note on missing volumes:</strong> Vol. 1 / Main List, Vol. 13, and Vol. 31 are not published on Platinum's songlist update page. Three source entries (<code>10111</code>, <code>10131</code>, <code>27855</code>) have blank artist names in the original PDFs.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Local Data</h3>
+          <p class="muted-note">Your queue, favorites, and difficulty overrides are stored privately in this browser (no account needed, works offline).</p>
+          <div class="btn-row">
+            <button id="clear-overrides-btn" class="secondary-btn sm">Reset custom ratings</button>
+            <button id="clear-all-storage-btn" class="ghost-btn sm danger">Reset all saved data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="search" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </button>
+      <button class="nav-btn" data-tab="discover" aria-label="Discover">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>Discover</span>
+      </button>
+      <button class="nav-btn" data-tab="queue" aria-label="Queue">
+        <span class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+            <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+            <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+          </svg>
+          <span id="nav-queue-badge" class="nav-badge" hidden>0</span>
+        </span>
+        <span>Queue</span>
+      </button>
+      <button class="nav-btn" data-tab="guide" aria-label="Guide">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <circle cx="12" cy="8" r="0.6" fill="currentColor"></circle>
+        </svg>
+        <span>Guide</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+
+  <!-- Song Detail Bottom Sheet -->
+  <aside id="song-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="song-sheet-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div id="song-sheet-body"></div>
+  </aside>
+
+  <!-- More Filters Bottom Sheet -->
+  <aside id="filters-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="filters-title" hidden>
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h3 id="filters-title">More Filters</h3>
+      <button class="sheet-close inline" id="filters-sheet-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-body-pad">
+      <div class="field-group">
+        <label for="filter-min-pop">Minimum Videoke Popularity</label>
+        <div class="seg-multi" id="filter-pop-group">
+          <button class="seg-opt active" data-pop="0">Any</button>
+          <button class="seg-opt" data-pop="3">3+ Popular</button>
+          <button class="seg-opt" data-pop="4">4+ Crowd Fav</button>
+          <button class="seg-opt" data-pop="5">5 Staples</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-section">Section / Language</label>
+        <select id="filter-section" class="sheet-select"></select>
+      </div>
+
+      <div class="field-group">
+        <label for="filter-volume">Volume</label>
+        <select id="filter-volume" class="sheet-select"></select>
+      </div>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Curated videoke picks only</strong>
+          <small>Show only hand-curated staples &amp; new hits</small>
+        </div>
+        <input type="checkbox" id="filter-curated-only" />
+        <span class="toggle-track"></span>
+      </label>
+
+      <div class="sheet-footer">
+        <button id="filters-clear-btn" class="secondary-btn">Clear Extra</button>
+        <button id="filters-apply-btn" class="primary-btn">Show Results</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
